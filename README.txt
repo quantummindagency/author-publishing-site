@@ -1,3 +1,6 @@
+EYOSI ADVENTURES V11 — merged from your V10 and approved prelaunch master.
+Deploy index.html, studio.html, cloud-config.js, and assets/ together. Replace cloud-config.js with your previously configured file (publishable key only). Never include a secret/service-role key. The waitlist and store links in EYOSI_LAUNCH (index.html) are intentionally blank until verified. Target date is December 28, 2026, Pacific time. The new coast is a stylized illustration, not a photograph.
+
 THE EYOSI ADVENTURES — ORIGINAL 3D-STYLE WEBSITE
 ==================================================
 
