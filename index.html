@@ -257,13 +257,164 @@ body{background:var(--theme-overlay)}
  .book[data-index="0"] .ea-bow{top:30px;right:0;transform:scale(.65);transform-origin:top right}
 }
 
+
+/* EYOSI Adventure: phone-first editorial layout. Desktop rules are unchanged. */
+.mobile-dock, .mobile-mood-button, .mobile-swipe-hint{display:none}
+@media(max-width:760px){
+  :root{--mobile-art-height:clamp(285px,48svh,390px);--mobile-dock-height:66px}
+  html{scroll-padding-top:16px;scroll-padding-bottom:calc(var(--mobile-dock-height) + env(safe-area-inset-bottom) + 16px)}
+  body{padding-bottom:calc(var(--mobile-dock-height) + env(safe-area-inset-bottom));background:var(--theme-overlay);overflow-x:hidden}
+  .topbar{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;min-height:68px}
+  .topbar .brand{min-width:0;gap:8px}
+  .topbar .brand strong{font-size:clamp(12px,3.55vw,16px);letter-spacing:1.05px}
+  .topbar .brand small{font-size:6.5px;letter-spacing:1.5px;margin-top:4px}
+  .topbar .brand-symbol{width:27px;height:34px;flex-shrink:0}
+  .topbar .brand-symbol:before{inset:5px}
+  .topbar .brand-symbol:after{font-size:13px}
+  .topbar .nav{width:auto;flex:0 0 auto;gap:5px;flex-wrap:nowrap}
+  .topbar .nav > :not(.snd-btn):not(.author-link):not(.mobile-mood-button){display:none}
+  .topbar .nav .snd-btn,.topbar .nav .mobile-mood-button,.topbar .nav .author-link{display:grid;place-items:center;border:1px solid #f1cd9550;border-radius:50%;width:39px;height:42px;padding:0;line-height:1;letter-spacing:0;background:#10172abb;color:var(--theme-accent)}
+  .topbar .nav .snd-btn{font-size:0}
+  .topbar .nav .snd-btn:before{content:'♪';font:500 22px Georgia,serif}
+  .topbar .nav .snd-btn.off:before{content:'♪';text-decoration:line-through;opacity:.6}
+  .topbar .nav .mobile-mood-button{font:500 23px Georgia,serif}
+  .topbar .nav .author-link{font-size:0;border:0;background:transparent;width:45px;border-radius:8px}
+  .topbar .nav .author-link:before{content:'Author';font:600 10px 'DM Sans',Arial,sans-serif;letter-spacing:0;text-transform:none;color:#f1e3ce}
+  /* The real door has its own image area; copy lives in the trailing fade. */
+  #intro{min-height:0;display:flex;flex-direction:column;background:var(--theme-overlay);overflow:hidden}
+  #intro:before{inset:0 0 auto;height:var(--mobile-art-height);background-position:100% 50%;filter:brightness(1) saturate(1.1);animation:none;transform:none;transform-origin:50% 50%}
+  #intro:after{inset:0;background:linear-gradient(180deg,#080f25c9 0,transparent 92px),linear-gradient(180deg,transparent 0,transparent calc(var(--mobile-art-height) - 105px),var(--theme-overlay) var(--mobile-art-height));pointer-events:none}
+  #intro .topbar{background:linear-gradient(180deg,#080f247a,transparent)}
+  #intro .intro-inner{flex:initial;min-height:0;max-width:540px;width:100%;padding:calc(var(--mobile-art-height) - 98px) 22px 30px;text-align:center;align-items:center;justify-content:flex-start;gap:0}
+  #intro .intro-kicker{display:none}
+  #intro h1{font-size:clamp(36px,10.9vw,55px);line-height:1.03;letter-spacing:-1.4px;margin:0;color:#fff4e6;text-shadow:0 3px 30px #030813}
+  #intro h1 em{display:block}
+  #intro .intro-copy{max-width:390px;font-size:13.5px;line-height:1.6;margin:15px auto 0;color:#ece4ed}
+  #intro .intro-inner .cta{width:100%;max-width:360px;min-height:50px;padding:14px 17px;margin-top:20px;display:flex;justify-content:center;align-items:center;gap:8px;line-height:1.25;letter-spacing:1px;font-size:11px;box-shadow:0 10px 35px #060b1a9c,0 0 22px #f7c77a25}
+  #intro .intro-inner .cta span{display:none}
+  #intro .intro-inner .cta:after{content:'→';font-size:17px;font-weight:600}
+  #intro .door-stage{top:4px;left:32%;width:64%;height:calc(var(--mobile-art-height) - 116px);max-width:none;opacity:0}
+  #intro .door-stage:focus-visible{opacity:.65}
+  #intro .intro-bottom{display:none}
+  /* A compact, book-first gallery, with larger covers and tappable floors. */
+  .worlds-content{display:flex;flex-direction:column;gap:14px;padding:8px 18px 26px;min-height:0}
+  .worlds .story-summary{max-width:500px;order:1;text-align:center;padding:0 3px}
+  .worlds .story-summary h2,#worlds[data-world="0"] #world-heading,#worlds[data-world="1"] #world-heading{font-size:clamp(35px,10.2vw,49px);line-height:1.04;letter-spacing:-1px;margin:9px 0 12px}
+  .worlds .story-summary p{font-size:14px;line-height:1.6;max-width:425px}
+  .worlds .story-summary .world-status{letter-spacing:1.25px;font-size:9px;margin:15px 0}
+  .worlds .story-summary .buttons{display:grid;grid-template-columns:1fr;gap:9px;margin:17px auto 0;max-width:360px}
+  .worlds .story-summary .buttons button{min-height:46px;width:100%;font-size:10.5px;letter-spacing:1.2px}
+  .worlds .story-summary .buttons .outline-btn{background:#080f2455}
+  .bookstage{order:0;height:clamp(315px,92vw,400px);min-height:0;width:100%;max-width:500px;margin:0 auto;perspective:1100px}
+  .book{--book-w:clamp(161px,49vw,212px);width:var(--book-w);height:calc(var(--book-w)*1.48);margin-left:calc(var(--book-w)/-2);margin-top:calc(var(--book-w)*-.74);top:44%}
+  .book .cover{padding:17px 13px 15px}
+  .book-series{font-size:6px;letter-spacing:1.5px}
+  .book .book-title,.book[data-index="0"] .book-title,.book[data-index="1"] .book-title,.book[data-index="2"] .book-title{font-size:clamp(20px,6vw,28px);line-height:1.04}
+  .book .book-chapter{font-size:6px;letter-spacing:1.1px}
+  .book .book-number{font-size:7px}
+  .bookstage .ring{top:46%;width:320px}
+  .book-glow{top:43%;width:310px;height:310px;opacity:.32}
+  .stage-controls{bottom:8px;gap:9px;max-width:100%;justify-content:center}
+  .stage-count,.index-list,.floor-display{display:none!important}
+  .floor-panel,.floor-buttons{gap:7px}
+  .floor-btn,.stage-controls .arrow{width:42px;height:42px;min-width:42px}
+  .mobile-swipe-hint{display:block;position:absolute;bottom:-11px;left:0;right:0;text-align:center;color:#d9caae;font:500 10px 'DM Sans',Arial,sans-serif;letter-spacing:.3px;pointer-events:none}
+  .worlds-bottom{padding:0 18px 22px}
+  .worlds-bottom span:last-child{font-size:15px}
+  /* Shared, thumb-friendly app navigation. The original moving elevator is its center item. */
+  .mobile-dock{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;z-index:300;bottom:0;left:0;right:0;height:calc(var(--mobile-dock-height) + env(safe-area-inset-bottom));padding:4px max(7px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));background:#0a1124f7;border-top:1px solid #f1cd9545;box-shadow:0 -7px 28px #060b1760;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .mobile-dock button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;gap:3px;color:#d8c9ce;font:500 10px/1.2 'DM Sans',Arial,sans-serif;padding:4px 2px;border-radius:12px}
+  .mobile-dock button .dock-symbol{color:var(--theme-accent);font:500 25px/.9 Georgia,serif;display:block;height:25px}
+  .mobile-dock button[aria-current="page"]{color:#ffe7b6;background:#f1cd9517}
+  .mobile-dock button[aria-current="page"] .dock-symbol{color:#ffe7b6}
+  .mobile-dock button:focus-visible,.mobile-mood-button:focus-visible{outline:2px solid #f1cd95;outline-offset:1px}
+  .mobile-dock .dock-spacer{height:100%}
+  .corner-elevator{--shaft-travel:19px;left:50%;transform:translateX(-50%);bottom:calc(4px + env(safe-area-inset-bottom));z-index:301}
+  .corner-elevator .elevator-toggle{width:64px;height:58px;border:1px solid #f1cd9542;border-radius:14px;box-shadow:none;background:#f1cd950d;padding:3px 3px 4px;gap:3px;justify-content:center}
+  .corner-elevator .tiny-shaft{height:34px;width:25px;gap:2px}
+  .corner-elevator .tiny-floors{width:6px;padding:2px 0;font-size:5px}
+  .corner-elevator .tiny-track{border-radius:9px 9px 2px 2px}
+  .corner-elevator .tiny-car{height:12px;left:1px;right:1px;bottom:1px;border-radius:5px 5px 1px 1px}
+  .corner-elevator .tiny-car span{font-size:6px}
+  .corner-elevator .tiny-caption{display:block;font:500 9px/1.1 'DM Sans',Arial,sans-serif;letter-spacing:0;text-transform:none}
+  .corner-elevator .elevator-menu{bottom:calc(100% + 13px);left:50%;transform:translateX(-50%);width:min(330px,calc(100vw - 24px));padding:15px}
+  .style-lab{display:none;position:fixed;top:calc(65px + env(safe-area-inset-top));bottom:auto;left:auto;right:12px;max-width:calc(100vw - 24px);background:#0b1429f8;border-radius:16px;z-index:303}
+  .style-lab:has(.mood-toggle[aria-expanded="true"]){display:block}
+  .style-lab .mood-toggle{width:100%;font-size:12px}
+  .style-lab .lab-choice{min-height:44px;font-size:11px}
+  .door-entering .mobile-dock{opacity:0;pointer-events:none}
+  /* Less whitespace and repeated framing in the editorial sections. */
+  #mission{padding:42px 22px 28px;background:radial-gradient(ellipse at 85% 0%,var(--theme-overlay),transparent 68%),linear-gradient(145deg,#131326,#101a2d)}
+  #mission:before{font-size:210px;top:-40px;right:-60px}
+  #mission .mission-content>h2{font-size:clamp(33px,9.3vw,44px);line-height:1.05;letter-spacing:-1px;margin:14px 0 19px}
+  #mission p{font-size:14.5px;line-height:1.7;margin:12px 0}
+  #mission .brandline{font-size:10px;letter-spacing:2.4px}
+  #mission .series-heart{margin:28px 0 0;padding:24px 15px;border:1px solid #f1cd9539;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#f1cd9510,transparent 65%)}
+  #mission .series-heart h3{font-size:clamp(28px,7.5vw,38px);line-height:1.08;margin:10px 0}
+  #mission .series-heart p{font-size:13.5px;line-height:1.65;margin:0}
+  #about-author.author-profile{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 0 28px;margin:22px 0 0;border-top:0;border-bottom:1px solid #f1cd9533}
+  #about-author .author-photo{max-width:330px;width:100%;margin:auto}
+  #about-author .author-photo img{border-radius:17px;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+  #about-author h3{font-size:clamp(33px,8.6vw,42px);line-height:1.07;letter-spacing:-.6px;margin:10px 0 6px;overflow-wrap:break-word}
+  #about-author .author-role{font-size:12px;letter-spacing:.5px;margin-bottom:14px}
+  #mission .mission-footer{margin-top:22px;padding:16px 0 8px;border-top:0;gap:12px;font-size:11px;line-height:1.5}
+  /* Reveal and club are distinct, readable cards with generous touch targets. */
+  .launch-hub{padding:22px 16px 34px}
+  .launch-hero{border-radius:20px;padding:26px 17px;background:radial-gradient(ellipse at 50% 0%,#efd39a18,transparent 70%),linear-gradient(150deg,#171c34,#10192d)}
+  .launch-hub h2{font-size:clamp(34px,9.5vw,44px);line-height:1.07;margin:12px 0}
+  .launch-hub h3{font-size:clamp(30px,8.2vw,38px);line-height:1.08}
+  .launch-hub p{font-size:14px;line-height:1.65}
+  .launch-hero #launch-date-label{font-size:12px;letter-spacing:.25px;color:#f1cd95}
+  .launch-clock{gap:6px;margin:18px auto 15px}
+  .launch-clock div{padding:11px 2px;border-radius:10px;background:#090f24a8;border-color:#f1cd954d}
+  .launch-clock strong{font-size:clamp(25px,7.4vw,34px)}
+  .launch-clock small{font-size:8px;margin-top:6px;letter-spacing:.25px}
+  .launch-grid{gap:13px;margin-top:14px}
+  .launch-card{padding:22px 19px;border-radius:19px}
+  .launch-card ul{font-size:13px;line-height:1.65}
+  .launch-link{display:flex;justify-content:center;align-items:center;text-align:center;min-height:48px;width:100%;padding:12px 14px;font-size:13px}
+  .launch-footer{gap:13px 17px;line-height:1.7}
+  #detail .detail-wrap{padding:12px 20px 36px}
+  .detail-top{gap:9px;flex-wrap:wrap;padding-bottom:10px}
+  .detail-top .backlink{min-height:44px;font-size:10px;letter-spacing:1px}
+  .detail-grid{gap:18px;margin-top:20px}
+  #detail-title{font-size:clamp(35px,10vw,47px);line-height:1.03;letter-spacing:-.8px}
+  .detail-copy p{font-size:14px;line-height:1.65}
+  .detail-copy .quote{font-size:26px;line-height:1.18}
+  .detail-copy .detail-cta{gap:10px}
+  .chapter-btn,.detail-cta button{min-height:48px}
+  #detail .floating-label{display:none}
+  .story-beat{min-height:65svh}
+  .secret-reveal .cta{min-height:48px;line-height:1.4;display:flex;justify-content:center;align-items:center;white-space:normal;text-align:center}
+}
+@media(max-width:350px){
+ .topbar{padding-left:12px;padding-right:12px;gap:5px}
+ .topbar .brand strong{font-size:12px;letter-spacing:.6px}
+ .topbar .brand small{letter-spacing:1px;font-size:6px}
+ .topbar .nav{gap:2px}
+ .topbar .nav .snd-btn,.topbar .nav .mobile-mood-button{width:34px;height:39px}
+ .topbar .nav .author-link{width:40px}
+ .floor-btn,.stage-controls .arrow{width:39px;height:39px;min-width:39px}
+ #intro .intro-inner{padding-left:17px;padding-right:17px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ .tiny-car,.book{animation:none!important;transition:none!important}
+}
+
 </style></head>
 <body data-theme="amethyst">
 <aside class="style-lab" aria-label="Choose your magical mood"><button class="mood-toggle" type="button" aria-expanded="false" aria-controls="mood-options">✦ Magical Mood <span aria-hidden="true">+</span></button><div id="mood-options" class="mood-options"><p class="lab-header">✦ Choose your magical mood</p><div class="lab-choices"><button class="lab-choice" type="button" data-design="amethyst" aria-pressed="true"><i></i> Starlit</button><button class="lab-choice" type="button" data-design="sunset" aria-pressed="false"><i></i> Golden</button><button class="lab-choice" type="button" data-design="ocean" aria-pressed="false"><i></i> Ocean</button></div><p class="lab-caption" id="theme-description">Midnight amethyst · glowing gold · secret forest</p></div></aside>
+<nav class="mobile-dock" aria-label="Quick navigation">
+ <button type="button" data-mobile-nav="home" aria-current="page"><span class="dock-symbol" aria-hidden="true">⌂</span><span>Home</span></button>
+ <button type="button" data-mobile-nav="books"><span class="dock-symbol" aria-hidden="true">▤</span><span>Books</span></button>
+ <span class="dock-spacer" aria-hidden="true"></span>
+ <button type="button" data-mobile-nav="reveal"><span class="dock-symbol" aria-hidden="true">✧</span><span>Reveal</span></button>
+ <button type="button" data-mobile-nav="club"><span class="dock-symbol" aria-hidden="true">♡</span><span>Club</span></button>
+</nav>
 <aside class="corner-elevator" aria-label="Magical elevator">
   <button class="elevator-toggle" type="button" aria-label="Open magical elevator floor selector" aria-expanded="false" aria-controls="elevator-menu">
     <span class="tiny-shaft" aria-hidden="true"><span class="tiny-floors"><b>3</b><b>2</b><b>1</b></span><span class="tiny-track"><i class="tiny-car"><span>✧</span></i></span></span>
-    <span class="tiny-caption" aria-hidden="true">ELEVATOR</span>
+    <span class="tiny-caption" aria-hidden="true">Elevator</span>
   </button>
   <div id="elevator-menu" class="elevator-menu" hidden>
     <h2>Choose a floor</h2>
@@ -275,20 +426,20 @@ body{background:var(--theme-overlay)}
 </aside>
 <canvas id="webgl" aria-hidden="true"></canvas><div id="ambient" aria-hidden="true"></div><div class="transition-curtain" id="curtain" aria-hidden="true"></div><div id="elevdoors" aria-hidden="true"><i class="ed-l"></i><i class="ed-r"></i><div class="ed-display">FLOOR <b>1</b></div></div><div id="doorbloom" aria-hidden="true"></div>
 <section class="viewport intro" id="intro" aria-label="Begin the adventure">
-  <nav class="topbar" aria-label="Main navigation"><a class="brand" href="#" id="brand-intro"><span class="brand-symbol" aria-hidden="true"></span><span><strong>EYOSI ADVENTURE</strong><small>IMAGINATION IS THE KEY</small></span></a><div class="nav"><button id="skip-intro" type="button">Skip intro</button><a class="launch-nav" href="#launch">Grand Reveal</a><a class="author-link" href="#about-author">About the Author</a></div></nav>
+  <nav class="topbar" aria-label="Main navigation"><a class="brand" href="#" id="brand-intro"><span class="brand-symbol" aria-hidden="true"></span><span><strong>EYOSI ADVENTURE</strong><small>IMAGINATION IS THE KEY</small></span></a><div class="nav"><button type="button" class="mobile-mood-button" data-mobile-mood aria-label="Choose your magical mood" aria-controls="mood-options" aria-expanded="false">✧</button><button id="skip-intro" type="button">Skip intro</button><a class="launch-nav" href="#launch">Grand Reveal</a><a class="author-link" href="#about-author">About the Author</a></div></nav>
   <div class="intro-inner"><p class="intro-kicker">An invitation to the impossible</p><h1>Keep your<br><em>imagination alive.</em></h1><p class="intro-copy">Before the world told us what was possible, we knew how to wonder. Three young explorers. One mysterious elevator. A lifetime of worlds waiting to be discovered.</p><div class="door-stage" id="intro-door" role="button" tabindex="0" aria-label="Open the magical elevator"><div class="door-aura"></div><div class="door-arch"></div><div class="door-panel left"></div><div class="door-panel right"></div></div><button class="cta" id="enter-intro" type="button">Step inside the elevator <span aria-hidden="true">↗</span></button></div>
   <div class="intro-bottom"><span>EYOSI ADVENTURE · A WORLD OF WONDER</span><span>✧ A STORY BY BETHELHEM L. KIBRET</span><span>THREE BOOK WORLDS AWAIT</span></div>
 </section>
 <section class="viewport worlds is-hidden" id="worlds" aria-label="Choose an adventure" data-world="0"><div class="world-backdrop"></div>
-<nav class="topbar" aria-label="Story world navigation"><a class="brand" href="#intro" id="logo-worlds"><span class="brand-symbol" aria-hidden="true"></span><span><strong>EYOSI ADVENTURE</strong><small>IMAGINATION IS THE KEY</small></span></a><div class="nav"><button id="nav-worlds" type="button">Worlds</button><button id="nav-about" class="nav-mission" type="button">Our mission</button><a class="launch-nav" href="#launch">Grand Reveal</a><a class="author-link" href="#about-author">About the Author</a></div></nav>
+<nav class="topbar" aria-label="Story world navigation"><a class="brand" href="#intro" id="logo-worlds"><span class="brand-symbol" aria-hidden="true"></span><span><strong>EYOSI ADVENTURE</strong><small>IMAGINATION IS THE KEY</small></span></a><div class="nav"><button type="button" class="mobile-mood-button" data-mobile-mood aria-label="Choose your magical mood" aria-controls="mood-options" aria-expanded="false">✧</button><button id="nav-worlds" type="button">Worlds</button><button id="nav-about" class="nav-mission" type="button">Our mission</button><a class="launch-nav" href="#launch">Grand Reveal</a><a class="author-link" href="#about-author">About the Author</a></div></nav>
 <div class="worlds-content"><article class="story-summary" aria-live="polite"><div class="eyebrow" id="world-eyebrow">FLOOR 01 · BOOK ONE</div><h2 id="world-heading">The Enchanted<br><em>Elevator</em></h2><p id="world-description">From a New York basement, Eyosi and his two friends discover a magical elevator. Their first stop: a forest beyond anything they could imagine. Later, an underwater world awaits.</p><div class="world-status" id="world-status">ILLUSTRATIONS IN PROGRESS</div><div class="buttons"><button class="cta" id="explore-world" type="button">Explore this story <span>↗</span></button><button class="outline-btn" id="about-btn" type="button">Why these stories?</button></div><p class="helper">DRAG TO ROTATE · CLICK A BOOK · USE ARROWS</p></article>
 <div class="bookstage" id="bookstage" aria-label="Rotating book selection" tabindex="0"><div class="book-glow"></div><div class="ring"></div>
 <div class="book" data-index="0" role="button" tabindex="0" aria-label="Select Book One, the Enchanted Elevator"><div class="spine"></div><div class="pageblock"></div><div class="cover"><span class="ea-ribbon" aria-hidden="true"></span><span class="ea-bow" aria-hidden="true"><i class="ea-tail l"></i><i class="ea-tail r"></i><i class="ea-loop l"></i><i class="ea-loop r"></i><i class="ea-knot"></i></span><span class="book-series">EYOSI ADVENTURE</span><div><div class="flourish">✧</div><div class="book-title">The Enchanted<br><em>Elevator</em></div><div class="book-chapter">A FOREST OF WONDERS</div></div><span class="book-number">BOOK I · COMING SOON</span></div></div>
 <div class="book" data-index="1" role="button" tabindex="0" aria-label="Select Book Two, The Secret of the Cyclades"><div class="spine"></div><div class="pageblock"></div><div class="cover"><span class="book-series">EYOSI ADVENTURE</span><div><div class="flourish">✥</div><div class="book-title">The Secret of<br>the <em>Cyclades</em></div><div class="book-chapter">ISLANDS FULL OF SECRETS</div></div><span class="book-number">BOOK II · COMING SOON</span></div></div>
 <div class="book" data-index="2" role="button" tabindex="0" aria-label="Select Book Three, a secret adventure"><div class="spine"></div><div class="pageblock"></div><div class="cover"><span class="book-series">EYOSI ADVENTURE</span><div><div class="secret-door-icon" aria-hidden="true"><span>✧</span></div><div class="book-title">A Secret<br><em>Adventure</em></div><div class="book-chapter">TITLE UNDER LOCK &amp; KEY</div></div><span class="book-number">BOOK III · REVEAL COMING SOON</span></div></div>
-<div class="stage-controls"><button class="arrow" id="prev-world" aria-label="Previous book" type="button">‹</button><div class="stage-count"><strong id="active-number">01</strong> <span>/ 03</span></div><div class="floor-panel" role="group" aria-label="Choose a floor"><div class="floor-display" aria-live="polite">FLOOR <b>1</b></div><div class="floor-buttons"><button type="button" class="floor-btn active" aria-label="Ride to floor 1">1</button><button type="button" class="floor-btn" aria-label="Ride to floor 2">2</button><button type="button" class="floor-btn" aria-label="Ride to floor 3">3</button></div></div><div class="index-list" id="world-dots"><button class="active" data-target="0" aria-label="Book one"></button><button data-target="1" aria-label="Book two"></button><button data-target="2" aria-label="Book three"></button></div><button class="arrow" id="next-world" aria-label="Next book" type="button">›</button></div>
+<div class="stage-controls"><button class="arrow" id="prev-world" aria-label="Previous book" type="button">‹</button><div class="stage-count"><strong id="active-number">01</strong> <span>/ 03</span></div><div class="floor-panel" role="group" aria-label="Choose a floor"><div class="floor-display" aria-live="polite">FLOOR <b>1</b></div><div class="floor-buttons"><button type="button" class="floor-btn active" aria-label="Ride to floor 1">1</button><button type="button" class="floor-btn" aria-label="Ride to floor 2">2</button><button type="button" class="floor-btn" aria-label="Ride to floor 3">3</button></div></div><div class="index-list" id="world-dots"><button class="active" data-target="0" aria-label="Book one"></button><button data-target="1" aria-label="Book two"></button><button data-target="2" aria-label="Book three"></button></div><button class="arrow" id="next-world" aria-label="Next book" type="button">›</button></div><span class="mobile-swipe-hint">Swipe the books to explore</span>
 </div></div><div class="worlds-bottom"><span>MADE FOR LITTLE EXPLORERS & BIG DREAMERS</span><span>Not all magic disappears when we grow up.</span></div></section>
-<section class="detail is-hidden" id="detail" aria-label="Book world details"><div class="detail-scene" id="detail-scene"></div><div class="detail-art" id="detail-art"><i class="da"></i><i class="da"></i></div><nav class="topbar" aria-label="Book chapter navigation"><a class="brand" href="#intro" id="detail-brand"><span class="brand-symbol" aria-hidden="true"></span><span><strong>EYOSI ADVENTURE</strong><small>IMAGINATION IS THE KEY</small></span></a><div class="nav"><button id="detail-worlds" type="button">All books</button><a class="launch-nav" href="#launch">Grand Reveal</a><a class="author-link" href="#about-author">About the Author</a></div></nav><div class="detail-wrap"><div class="detail-top"><button class="backlink" id="back-worlds" type="button">← Back to book worlds</button><span class="eyebrow" id="detail-counter">BOOK 01 · COMING SOON</span></div><div class="detail-grid"><div class="detail-copy"><span class="eyebrow" id="detail-eyebrow">ENTER THE WORLD</span><h2 id="detail-title">The Enchanted Elevator</h2><p id="detail-description">A mysterious elevator sends three friends into worlds they could never have imagined.</p><div class="quote" id="detail-quote">“The magic begins when they dare to wonder.”</div><div class="detail-cta"><span class="pill faint" id="detail-tag">BOOK ONE · COMING SOON</span><button class="outline-btn" id="back-nav-small" type="button">Explore other books →</button></div></div><div class="secret-reveal"><div class="secret-door-icon" aria-hidden="true"><span>✧</span></div><h3>The third floor is locked.</h3><p>Be among the first to hear the reveal.</p><a class="cta" href="#little-explorers">Join the Little Explorers Club</a></div><div class="chapters"><header><span>Discover the journey</span><span id="chapter-count">03 places</span></header><div id="chapter-list"></div><div class="chapter-detail" id="chapter-description" aria-live="polite">Select a chapter to explore its world.</div><div class="chapter-status">✦ Stories coming soon — first impressions only</div></div></div></div><section aria-labelledby="syros-memory-title" class="syros-memory" hidden="" id="syros-memory"><figure><img alt="Bethelhem L. Kibret and Eyosi sitting together in Syros, Greece" height="1500" loading="lazy" src="assets/author-syros.webp" width="1000"/><figcaption>Bethelhem and EYOSI in Syros, Greece.</figcaption></figure><div><div class="eyebrow">BOOK TWO · BEHIND THE STORY</div><h3 id="syros-memory-title">Real adventures.<br/>Extraordinary possibilities.</h3><p>Some of the most magical stories begin with real memories. Our time in Syros, exploring the island together, inspired a new adventure through the Cycladic Islands.</p><p>Through mythology, history, faith and the joy of discovery, this next story invites young readers to look at the world with curious eyes.</p></div></section><div class="story" id="story"></div><div class="floating-label">Wonder has no age.</div></section>
+<section class="detail is-hidden" id="detail" aria-label="Book world details"><div class="detail-scene" id="detail-scene"></div><div class="detail-art" id="detail-art"><i class="da"></i><i class="da"></i></div><nav class="topbar" aria-label="Book chapter navigation"><a class="brand" href="#intro" id="detail-brand"><span class="brand-symbol" aria-hidden="true"></span><span><strong>EYOSI ADVENTURE</strong><small>IMAGINATION IS THE KEY</small></span></a><div class="nav"><button type="button" class="mobile-mood-button" data-mobile-mood aria-label="Choose your magical mood" aria-controls="mood-options" aria-expanded="false">✧</button><button id="detail-worlds" type="button">All books</button><a class="launch-nav" href="#launch">Grand Reveal</a><a class="author-link" href="#about-author">About the Author</a></div></nav><div class="detail-wrap"><div class="detail-top"><button class="backlink" id="back-worlds" type="button">← Back to book worlds</button><span class="eyebrow" id="detail-counter">BOOK 01 · COMING SOON</span></div><div class="detail-grid"><div class="detail-copy"><span class="eyebrow" id="detail-eyebrow">ENTER THE WORLD</span><h2 id="detail-title">The Enchanted Elevator</h2><p id="detail-description">A mysterious elevator sends three friends into worlds they could never have imagined.</p><div class="quote" id="detail-quote">“The magic begins when they dare to wonder.”</div><div class="detail-cta"><span class="pill faint" id="detail-tag">BOOK ONE · COMING SOON</span><button class="outline-btn" id="back-nav-small" type="button">Explore other books →</button></div></div><div class="secret-reveal"><div class="secret-door-icon" aria-hidden="true"><span>✧</span></div><h3>The third floor is locked.</h3><p>Be among the first to hear the reveal.</p><a class="cta" href="#little-explorers">Join the Little Explorers Club</a></div><div class="chapters"><header><span>Discover the journey</span><span id="chapter-count">03 places</span></header><div id="chapter-list"></div><div class="chapter-detail" id="chapter-description" aria-live="polite">Select a chapter to explore its world.</div><div class="chapter-status">✦ Stories coming soon — first impressions only</div></div></div></div><section aria-labelledby="syros-memory-title" class="syros-memory" hidden="" id="syros-memory"><figure><img alt="Bethelhem L. Kibret and Eyosi sitting together in Syros, Greece" height="1500" loading="lazy" src="assets/author-syros.webp" width="1000"/><figcaption>Bethelhem and EYOSI in Syros, Greece.</figcaption></figure><div><div class="eyebrow">BOOK TWO · BEHIND THE STORY</div><h3 id="syros-memory-title">Real adventures.<br/>Extraordinary possibilities.</h3><p>Some of the most magical stories begin with real memories. Our time in Syros, exploring the island together, inspired a new adventure through the Cycladic Islands.</p><p>Through mythology, history, faith and the joy of discovery, this next story invites young readers to look at the world with curious eyes.</p></div></section><div class="story" id="story"></div><div class="floating-label">Wonder has no age.</div></section>
 <section aria-label="The Grand Reveal and shop" class="launch-hub" id="launch"><div class="launch-inner"><div class="launch-hero"><div class="launch-kicker">✦ The Grand Reveal ✦</div><h2>The Enchanted Elevator</h2><p>Three friends. One magical elevator. Endless possibilities.</p><p id="launch-date-label">The Grand Reveal · January 7, 2027</p><div aria-label="Time remaining until The Grand Reveal" class="launch-clock" id="launch-clock" role="timer"><div><strong id="launch-days">—</strong><small>Days</small></div><div><strong id="launch-hours">—</strong><small>Hours</small></div><div><strong id="launch-minutes">—</strong><small>Minutes</small></div><div><strong id="launch-seconds">—</strong><small>Seconds</small></div></div><p id="launch-status">A first glimpse into the magic of EYOSI Adventure. The book is still in the making; publication details will follow.</p><a class="launch-link" href="#little-explorers">Join the adventure waitlist ↗</a></div><div class="launch-grid"><article class="launch-card" id="little-explorers"><div class="launch-kicker">Little Explorers Club</div><h3>Become a Little Explorer.</h3><p>Every extraordinary adventure begins with a little curiosity. Join our community and be among the first to discover EYOSI’s magical worlds.</p><ul><li>Book release announcements</li><li>Exclusive activities and imagination challenges</li><li>Behind the magic and future adventures</li></ul><p class="launch-note">For parents and guardians. No children’s personal information is requested here.</p><a class="launch-link" hidden="" id="waitlist-signup">Join the Little Explorers Club ✦</a><p class="launch-note" id="waitlist-pending">Waitlist signup is coming soon. Registration is not open yet.</p></article><article class="launch-card" id="enchanted-shop"><div class="launch-kicker">The Enchanted Shop</div><h3>Take the magic home.</h3><p>Discover the first book and future adventures. Our shop is being prepared.</p><ul><li>The book collection</li><li>Little Explorers activity packs</li><li>Adventure passports and future gifts</li></ul><a class="launch-link" hidden="" id="book-purchase">Order the book ↗</a><p class="launch-note" id="shop-pending">Coming soon. Orders are not open yet.</p></article></div><div class="launch-footer"><a href="#about-author">Meet the author</a><a href="#little-explorers">Little Explorers Club</a><a href="#enchanted-shop">The Enchanted Shop</a><a id="brand-contact" href="mailto:hello@eyosiadventures.com">hello@eyosiadventures.com</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div></div></section><section class="mission" id="mission"><div class="mission-content"><div class="brandline">A note from the author</div><h2>The world doesn't run out of <em>wonder.</em><br/>Sometimes, we just forget to look.</h2><p>These stories are a celebration of what children already know: imagination opens doors, curiosity finds new paths, and adventures begin with a simple question — <em>what if?</em> Through Eyosi and his friends, I hope every young reader keeps the courage to dream, discover and see the extraordinary in the everyday.</p><div class="series-heart"><div class="brandline">The heart of our stories</div><h3>Keep Your Imagination Alive.</h3><p>Stay curious. Explore bravely. Never stop believing in the extraordinary.</p></div><div class="author-profile" id="about-author"><figure class="author-photo"><img alt="Bethelhem L. Kibret, author of EYOSI Adventure" decoding="async" height="1450" loading="lazy" src="assets/author-portrait.webp" width="1082"/></figure><div><div class="brandline">Meet the author</div><h3>Bethelhem L. Kibret</h3><div class="author-role">Author · Mother · Explorer</div><p>Born in Ethiopia, Bethelhem Kibret is a children's book author and the creator of EYOSI Adventure. Inspired by her own childhood imagination and the joy of discovering the world through her son's eyes, she writes stories that bring surreal worlds and extraordinary possibilities together.</p><p>As we grow older, we often lose the spark of imagination that once made everything feel possible. Through this series, Bethelhem hopes to encourage children to protect that spark, stay curious, explore bravely, and never stop believing in the extraordinary.</p><p>From an enchanted forest and a world beneath the sea to the Cycladic Islands of Greece and another world still hidden behind a magical door, each adventure is an invitation to see the world with fresh eyes.</p><div class="author-signature">With love and wonder,<br/><strong>Betty</strong></div></div></div><div class="mission-footer"><span>© 2026 EYOSI Adventure · A story universe in the making.</span><a href="#intro" id="back-to-start">Back to beginning ↑</a></div></div></section>
 <script>
 (() => {
@@ -328,7 +479,8 @@ function chooseTheme(next){
 document.querySelectorAll('.lab-choice').forEach(b=>b.addEventListener('click',()=>chooseTheme(b.dataset.design)));
 
 function motion(callback){if(motionOff){callback();return;}const c=$('curtain');c.classList.add('active');setTimeout(()=>{callback();setTimeout(()=>c.classList.remove('active'),70)},510)}
-function show(section){for(const s of ['intro','worlds','detail'])$(s).classList.toggle('is-hidden',s!==section);const particles=$('ambient');particles.style.display=section==='intro'?'block':'block';if(section!=='detail')$('detail-scene').style.backgroundImage='';window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#'+section)}catch(e){}}
+const markMobileNav=key=>document.querySelectorAll('[data-mobile-nav]').forEach(b=>{if(b.dataset.mobileNav===key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+function show(section){markMobileNav(section==='intro'?'home':'books');for(const s of ['intro','worlds','detail'])$(s).classList.toggle('is-hidden',s!==section);const particles=$('ambient');particles.style.display=section==='intro'?'block':'block';if(section!=='detail')$('detail-scene').style.backgroundImage='';window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#'+section)}catch(e){}}
 const doorFocus={amethyst:[1.5, 0.7312, 0.3906],sunset:[1.5, 0.7907, 0.3405],ocean:[1.5, 0.7122, 0.3336]};
 let riding=false;
 function ride(i){
@@ -426,17 +578,18 @@ setTimeout(()=>{
  // The miniature elevator is an optional shortcut; it never changes floors automatically.
  const corner=document.querySelector('.corner-elevator'),cornerToggle=corner.querySelector('.elevator-toggle'),cornerMenu=$('elevator-menu');
  const moodToggle=document.querySelector('.mood-toggle');
- const setMoodOpen=open=>{moodToggle.setAttribute('aria-expanded',String(open));moodToggle.querySelector('span').textContent=open?'−':'+'};
+ const setMoodOpen=open=>{moodToggle.setAttribute('aria-expanded',String(open));moodToggle.querySelector('span').textContent=open?'−':'+';document.querySelectorAll('[data-mobile-mood]').forEach(b=>b.setAttribute('aria-expanded',String(open)))};
  const setCornerOpen=open=>{cornerMenu.hidden=!open;cornerToggle.setAttribute('aria-expanded',String(open));if(open)setMoodOpen(false)};
  cornerToggle.addEventListener('click',()=>setCornerOpen(cornerMenu.hidden));
  moodToggle.addEventListener('click',()=>{const open=moodToggle.getAttribute('aria-expanded')!=='true';setMoodOpen(open);if(open)setCornerOpen(false)});
+ document.querySelectorAll('[data-mobile-mood]').forEach(b=>b.addEventListener('click',()=>{const open=moodToggle.getAttribute('aria-expanded')!=='true';setMoodOpen(open);if(open)setCornerOpen(false)}));
  document.querySelectorAll('.lab-choice').forEach(b=>b.addEventListener('click',()=>{if(innerWidth<=900)setMoodOpen(false)}));
  corner.querySelectorAll('[data-corner-floor]').forEach(b=>b.addEventListener('click',()=>{if(going||riding)return;setCornerOpen(false);ride(Number(b.dataset.cornerFloor))}));
  const pause=corner.querySelector('.elevator-pause');
  pause.addEventListener('click',()=>{const stopped=corner.dataset.paused!=='true';corner.dataset.paused=String(stopped);pause.setAttribute('aria-pressed',String(stopped));pause.textContent=stopped?'Resume animation':'Pause animation'});
  if(motionOff){pause.hidden=true;pause.style.display='none'}
- document.addEventListener('click',e=>{if(!corner.contains(e.target))setCornerOpen(false);if(!e.target.closest('.style-lab'))setMoodOpen(false)});
- document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!cornerMenu.hidden){setCornerOpen(false);cornerToggle.focus()}else if(moodToggle.getAttribute('aria-expanded')==='true'){setMoodOpen(false);moodToggle.focus()}});
+ document.addEventListener('click',e=>{if(!corner.contains(e.target))setCornerOpen(false);if(!e.target.closest('.style-lab,[data-mobile-mood]'))setMoodOpen(false)});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!cornerMenu.hidden){setCornerOpen(false);cornerToggle.focus()}else if(moodToggle.getAttribute('aria-expanded')==='true'){setMoodOpen(false);const target=[...document.querySelectorAll('[data-mobile-mood]')].find(b=>b.getClientRects().length);(target||moodToggle).focus()}});
 
  function chime(){sfx.ding()}
 function enter(){
@@ -445,7 +598,7 @@ function enter(){
  const ok=!motionOff&&bloom&&typeof KeyframeEffect!=='undefined'&&'pseudoElement' in KeyframeEffect.prototype;
  if(!ok){$('intro-door').classList.add('open');setTimeout(()=>motion(()=>{show('worlds');setActive(0);going=false}),motionOff?40:720);return}
  const W=intro.clientWidth,H=intro.clientHeight,CX=W/2,CY=H/2,f=doorFocus[theme]||doorFocus.amethyst;
- const s=Math.max(W/f[0],H),rw=f[0]*s,rh=s,ox=(W-rw)*(innerWidth<=760?.61:.5),oy=(H-rh)/2;
+ const phone=innerWidth<=760,artH=phone?(parseFloat(getComputedStyle(intro,'::before').height)||H):H;const s=Math.max(W/f[0],artH),rw=f[0]*s,rh=s,ox=(W-rw)*(phone?1:.5),oy=(artH-rh)/2;
  const dx=ox+rw*f[1],dy=oy+rh*f[2];
  let sc=1;try{sc=new DOMMatrix(getComputedStyle(intro,'::before').transform).a||1}catch(e){}
  const S=3.4,cl=(v,m)=>Math.max(-m,Math.min(m,v));
@@ -464,7 +617,7 @@ function enter(){
  };
 }
 $('enter-intro').addEventListener('click',enter);$('intro-door').addEventListener('click',enter);$('intro-door').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}});$('skip-intro').addEventListener('click',()=>{show('worlds');setActive(0)});$('brand-intro').addEventListener('click',e=>e.preventDefault());
-function setActive(i){active=(i+3)%3;const w=worlds[active];$('worlds').dataset.world=active;$('worlds').style.setProperty('--theme-scene',sceneImage(w.scene));$('worlds').style.setProperty('--glow',w.glow);$('world-eyebrow').textContent=w.label;$('world-heading').innerHTML=w.heading;$('world-description').textContent=w.desc;$('world-status').textContent=w.status;$('explore-world').firstChild.textContent=active===2?'Discover the mystery ':'Explore this story ';$('active-number').textContent=String(active+1).padStart(2,'0');document.querySelectorAll('.book').forEach((el,index)=>{let d=index-active;if(d>1)d-=3;if(d< -1)d+=3;const small=window.innerWidth<760;const x=d*(small?164:252);const y=Math.abs(d)*(small?20:30);const ry=d*(small?-43:-52);const rz=d*(small?6:8);const scale=d===0?1:(small?.72:.76);el.style.transform=`translate3d(${x}px,${y}px,${Math.abs(d)?-170:40}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${scale})`;el.style.zIndex=String(10-Math.abs(d)*2);el.classList.toggle('is-selected',d===0);el.setAttribute('aria-pressed',d===0?'true':'false')});document.querySelectorAll('#world-dots button').forEach((el,j)=>el.classList.toggle('active',j===active));}
+function setActive(i){active=(i+3)%3;const w=worlds[active];$('worlds').dataset.world=active;$('worlds').style.setProperty('--theme-scene',sceneImage(w.scene));$('worlds').style.setProperty('--glow',w.glow);$('world-eyebrow').textContent=w.label;$('world-heading').innerHTML=w.heading;$('world-description').textContent=w.desc;$('world-status').textContent=w.status;$('explore-world').firstChild.textContent=active===2?'Discover the mystery ':'Explore this story ';$('active-number').textContent=String(active+1).padStart(2,'0');document.querySelectorAll('.book').forEach((el,index)=>{let d=index-active;if(d>1)d-=3;if(d< -1)d+=3;const small=window.innerWidth<=760;const x=d*(small?Math.min(164,innerWidth*.41):252);const y=Math.abs(d)*(small?20:30);const ry=d*(small?-43:-52);const rz=d*(small?6:8);const scale=d===0?1:(small?.72:.76);el.style.transform=`translate3d(${x}px,${y}px,${Math.abs(d)?-170:40}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${scale})`;el.style.zIndex=String(10-Math.abs(d)*2);el.classList.toggle('is-selected',d===0);el.setAttribute('aria-pressed',d===0?'true':'false')});document.querySelectorAll('#world-dots button').forEach((el,j)=>el.classList.toggle('active',j===active));}
 const selectBook=(i)=>{if(i===active){ride(i)}else{setActive(i)}};
 document.querySelectorAll('.book').forEach(el=>{let i=Number(el.dataset.index);el.addEventListener('click',()=>{if(!dragged)selectBook(i)});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectBook(i)}})});
 $('prev-world').addEventListener('click',()=>setActive(active-1));$('next-world').addEventListener('click',()=>setActive(active+1));document.querySelectorAll('#world-dots button').forEach(el=>el.addEventListener('click',()=>setActive(Number(el.dataset.target))));$('explore-world').addEventListener('click',()=>openDetail(active));
@@ -475,14 +628,23 @@ function openDetail(i){active=i;$('detail').dataset.world=i;$('syros-memory').hi
 function setChapter(j){const c=worlds[active].chapters[j];if(!c)return;detailChapter=j;applyScene(j);$('detail-scene').style.backgroundImage=sceneImage(c.scene);$('chapter-description').textContent=c.detail;document.querySelectorAll('.chapter-btn').forEach((b,k)=>b.classList.toggle('current',k===j))}
 function backWorlds(){motion(()=>{show('worlds');setActive(active)})}['back-worlds','detail-worlds','back-nav-small'].forEach(id=>$(id).addEventListener('click',backWorlds));$('nav-worlds').addEventListener('click',()=>setActive(0));$('nav-about').addEventListener('click',()=>{document.querySelector('#mission').scrollIntoView({behavior:motionOff?'instant':'smooth'})});$('about-btn').addEventListener('click',()=>document.querySelector('#mission').scrollIntoView({behavior:motionOff?'instant':'smooth'}));$('logo-worlds').addEventListener('click',e=>{e.preventDefault();show('intro')});$('detail-brand').addEventListener('click',e=>{e.preventDefault();show('intro')});$('back-to-start').addEventListener('click',e=>{e.preventDefault();show('intro')});
 // Original ambient particles independent of image assets.
-for(let i=0;i<53;i++){const s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--dur',(9+Math.random()*16)+'s');s.style.setProperty('--delay',(-Math.random()*25)+'s');s.style.setProperty('--x',(-70+Math.random()*140)+'px');s.style.setProperty('--y',(-110+Math.random()*130)+'px');$('ambient').appendChild(s)}
+for(let i=0;i<(innerWidth<=760?27:53);i++){const s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--dur',(9+Math.random()*16)+'s');s.style.setProperty('--delay',(-Math.random()*25)+'s');s.style.setProperty('--x',(-70+Math.random()*140)+'px');s.style.setProperty('--y',(-110+Math.random()*130)+'px');$('ambient').appendChild(s)}
 // Genuine WebGL point-cloud depth: shader-rotated particles and cursor-responsive parallax.
-const glCanvas=$('webgl');let gl=glCanvas.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power'});if(gl&&!motionOff){try{
+const glCanvas=$('webgl');let gl=innerWidth<=760?null:glCanvas.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power'});if(gl&&!motionOff){try{
 const vertex=`attribute vec3 a;uniform float uTime;uniform vec2 uPointer;uniform float uAspect;varying float vDepth;void main(){vec3 p=a;float ang=uTime*.012+uPointer.x*.07;float s=sin(ang),c=cos(ang);p=vec3(p.x*c-p.z*s,p.y+uPointer.y*.14,p.x*s+p.z*c);float scale=2.4/(p.z+3.9);gl_Position=vec4(p.x*scale/uAspect,p.y*scale,0.,1.);gl_PointSize=max(1.0,min(11.,2.8*scale));vDepth=scale;}`;
 const fragment=`precision mediump float;varying float vDepth;void main(){float d=length(gl_PointCoord-.5);float alpha=(.5-d)*2.;alpha=alpha*alpha*.35;gl_FragColor=vec4(.92,.82,.57,alpha);}`;
 const shader=(type,source)=>{let sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh};const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);gl.useProgram(program);const pos=[];for(let i=0;i<480;i++){pos.push((Math.random()-.5)*8,(Math.random()-.5)*5,(Math.random()-.5)*5)}let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pos),gl.STATIC_DRAW);let attr=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,3,gl.FLOAT,false,0,0);let ut=gl.getUniformLocation(program,'uTime'),up=gl.getUniformLocation(program,'uPointer'),ua=gl.getUniformLocation(program,'uAspect');let pointer=[0,0],target=[0,0];document.addEventListener('pointermove',e=>{target=[(e.clientX/window.innerWidth-.5)*2,(e.clientY/window.innerHeight-.5)*2]});let lastSize='';function loop(t){const w=innerWidth,h=innerHeight,ratio=Math.min(devicePixelRatio||1,1.7);const newSize=`${w},${h},${ratio}`;if(lastSize!==newSize){glCanvas.width=Math.floor(w*ratio);glCanvas.height=Math.floor(h*ratio);gl.viewport(0,0,glCanvas.width,glCanvas.height);lastSize=newSize}pointer[0]+=(target[0]-pointer[0])*.025;pointer[1]+=(target[1]-pointer[1])*.025;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.uniform1f(ut,t*.001);gl.uniform2f(up,pointer[0],pointer[1]);gl.uniform1f(ua,w/h);gl.drawArrays(gl.POINTS,0,pos.length/3);requestAnimationFrame(loop)}requestAnimationFrame(loop)
 }catch(e){glCanvas.style.display='none';}}
 else {glCanvas.style.display='none'}
+document.querySelectorAll('[data-mobile-nav]').forEach(b=>b.addEventListener('click',()=>{
+ const key=b.dataset.mobileNav;
+ if(going||riding)return;
+ if(key==='home'){show('intro');return}
+ if(key==='books'){show('worlds');setActive(active);return}
+ const dest=key==='reveal'?'launch':'little-explorers';
+ $(dest).scrollIntoView({behavior:motionOff?'instant':'smooth',block:'start'});markMobileNav(key);
+ try{history.replaceState(null,'','#'+dest)}catch(e){}
+}));
 window.addEventListener('resize',()=>{if(!$('worlds').classList.contains('is-hidden'))setActive(active)});
 try{const saved=localStorage.getItem('eyosiVisualTheme');if(['amethyst','sunset','ocean'].includes(saved))theme=saved}catch(e){}chooseTheme(theme);setActive(0);const hash=location.hash.replace('#','');if(hash==='worlds')show('worlds');else if(hash==='detail'){show('worlds')}else {const originalHash=location.hash;show('intro');if(['#launch','#little-explorers','#enchanted-shop','#about-author','#mission'].includes(originalHash)){history.replaceState(null,'',originalHash);requestAnimationFrame(()=>document.querySelector(originalHash)?.scrollIntoView());}}
 })();
