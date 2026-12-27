@@ -401,7 +401,81 @@ body{background:var(--theme-overlay)}
  .tiny-car,.book{animation:none!important;transition:none!important}
 }
 
-</style></head>
+
+/* Final mobile refinements. Desktop retains its existing layout. */
+.magic-discovery,.magic-key-dialog{display:none}
+@media(max-width:760px){
+  :root{--mobile-dock-height:78px}
+  .mobile-dock button{min-height:62px;font-size:11px}
+  .mobile-dock button .dock-symbol{font-size:26px}
+  .corner-elevator{--shaft-travel:26px}
+  .corner-elevator .elevator-toggle{
+    width:min(72px,19vw);height:70px;gap:3px;
+    border:1px solid #eccb91b8;
+    background:radial-gradient(ellipse at 50% 35%,#e8bc6735,#151c31 78%);
+    box-shadow:0 0 17px #e7bb7842,inset 0 0 10px #e9c67e19;
+  }
+  .corner-elevator .tiny-shaft{width:34px;height:46px;gap:3px}
+  .corner-elevator .tiny-floors{width:8px;font-size:7px;padding:3px 0}
+  .corner-elevator .tiny-track{border-radius:12px 12px 3px 3px}
+  .corner-elevator .tiny-car{height:17px;left:1px;right:1px;bottom:1px;border-radius:7px 7px 2px 2px}
+  .corner-elevator .tiny-car span{font-size:9px}
+  .corner-elevator .tiny-caption{font-size:10px}
+  .corner-elevator .elevator-toggle:focus-visible{outline:2px solid #ffe7b5;outline-offset:2px}
+  /* Preserve the Cyclades photography with a darker, more readable scene. */
+  #detail[data-world="1"] .detail-scene{filter:brightness(.49) saturate(.95)!important}
+  #detail[data-world="1"] .detail-scene:after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(5,14,29,.64) 0%,rgba(5,14,29,.42) 59%,rgba(5,14,29,.13) 100%);
+  }
+  #detail[data-world="1"] .detail-copy p,#detail[data-world="1"] .story-beat p{
+    color:#fff4e4;text-shadow:0 1px 3px #06121bcb;
+  }
+  #detail[data-world="1"] .detail-copy .quote{color:#f7dca5;text-shadow:0 2px 5px #09162a}
+  #detail[data-world="1"] .story-beat:before{
+    background:radial-gradient(ellipse at 40% 50%,#081422a0 0%,#08142260 48%,transparent 75%);
+  }
+  /* A small discoverable star in the introduction, not a required action. */
+  #intro .magic-discovery{
+    display:grid;place-items:center;position:absolute;top:calc(var(--mobile-art-height) * .56);
+    left:18px;z-index:74;padding:0;width:44px;height:44px;border:0;
+    background:transparent;color:#fff0b9;font:400 25px/1 Georgia,serif;
+    text-shadow:0 0 8px #fbd47c,0 0 20px #ffe1a3;
+  }
+  #intro .magic-discovery span{animation:magic-glimmer 3.5s ease-in-out infinite}
+  #intro .magic-discovery:focus-visible{outline:2px solid #ffe6aa;outline-offset:-2px;border-radius:50%}
+  .door-entering #intro .magic-discovery{opacity:0;pointer-events:none}
+  @keyframes magic-glimmer{0%,100%{opacity:.78;transform:scale(.88)}50%{opacity:1;transform:scale(1.15)}}
+  .magic-key-dialog[open]{
+    display:block;position:fixed;box-sizing:border-box;inset:0;margin:auto;
+    width:min(350px,calc(100% - 32px));max-height:calc(100% - 40px);
+    padding:30px 23px 25px;overflow:auto;text-align:center;
+    background:radial-gradient(ellipse at 50% 12%,#d8b36b28,transparent 60%),#10182c;
+    color:#fbf0db;border:1px solid #d9b875;border-radius:22px;
+    box-shadow:0 12px 65px #0009,0 0 35px #eac77c22;
+  }
+  .magic-key-dialog::backdrop{background:#050a18c9;backdrop-filter:blur(5px)}
+  .magic-key-dialog h2{font:400 35px/1.06 'Cormorant Garamond',Georgia,serif;margin:16px 0 12px}
+  .magic-key-dialog p{font:400 14px/1.7 'DM Sans',Arial,sans-serif;margin:0 0 23px;color:#e9e2df}
+  .magic-key-dialog .key-emblem{position:relative;width:70px;height:78px;margin:auto;filter:drop-shadow(0 0 9px #cda4577a)}
+  .magic-key-dialog .key-bow{display:grid;place-items:center;position:absolute;left:18px;top:2px;width:34px;height:34px;border:4px solid #ebcc8c;border-radius:50%;font-size:20px;color:#ffe6a2}
+  .magic-key-dialog .key-stem{position:absolute;left:31px;top:37px;width:8px;height:34px;background:linear-gradient(90deg,#9a7136,#f3d58c,#b68a42);border-radius:2px}
+  .magic-key-dialog .key-stem:after{content:'';position:absolute;right:-13px;bottom:2px;width:15px;height:7px;background:#d9b16a;box-shadow:0 -10px 0 -1px #e9c982;border-radius:1px}
+  .magic-key-dialog .key-close{width:100%;min-height:48px;border:0;border-radius:24px;background:#edca8c;color:#151727;font-weight:700;font-size:13px}
+  .magic-key-dialog .key-close:focus-visible{outline:2px solid #fff6e4;outline-offset:3px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){#intro .magic-discovery span{animation:none}}
+
+</style>
+<style>
+/* Keep the original aspect ratios and provide feedback if a network request fails. */
+.photo-load-frame{position:relative;width:100%;border-radius:inherit}
+.photo-load-frame[data-photo-state="loading"] img,.photo-load-frame[data-photo-state="error"] img{visibility:hidden}
+.photo-load-frame .photo-load-notice[hidden],.photo-load-frame .photo-load-retry[hidden]{display:none!important}
+.photo-load-notice{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;border:1px solid #edca8c55;border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#202f46,#10182c);color:#e8d9bc;font:400 14px/1.6 'DM Sans',Arial,sans-serif}
+.photo-load-retry{min-height:44px;border:1px solid #edca8c88;border-radius:22px;background:#edca8c;color:#10182c;padding:9px 17px;font-weight:700}
+</style>
+</head>
 <body data-theme="amethyst">
 <aside class="style-lab" aria-label="Choose your magical mood"><button class="mood-toggle" type="button" aria-expanded="false" aria-controls="mood-options">✦ Magical Mood <span aria-hidden="true">+</span></button><div id="mood-options" class="mood-options"><p class="lab-header">✦ Choose your magical mood</p><div class="lab-choices"><button class="lab-choice" type="button" data-design="amethyst" aria-pressed="true"><i></i> Starlit</button><button class="lab-choice" type="button" data-design="sunset" aria-pressed="false"><i></i> Golden</button><button class="lab-choice" type="button" data-design="ocean" aria-pressed="false"><i></i> Ocean</button></div><p class="lab-caption" id="theme-description">Midnight amethyst · glowing gold · secret forest</p></div></aside>
 <nav class="mobile-dock" aria-label="Quick navigation">
@@ -427,6 +501,7 @@ body{background:var(--theme-overlay)}
 <canvas id="webgl" aria-hidden="true"></canvas><div id="ambient" aria-hidden="true"></div><div class="transition-curtain" id="curtain" aria-hidden="true"></div><div id="elevdoors" aria-hidden="true"><i class="ed-l"></i><i class="ed-r"></i><div class="ed-display">FLOOR <b>1</b></div></div><div id="doorbloom" aria-hidden="true"></div>
 <section class="viewport intro" id="intro" aria-label="Begin the adventure">
   <nav class="topbar" aria-label="Main navigation"><a class="brand" href="#" id="brand-intro"><span class="brand-symbol" aria-hidden="true"></span><span><strong>EYOSI ADVENTURE</strong><small>IMAGINATION IS THE KEY</small></span></a><div class="nav"><button type="button" class="mobile-mood-button" data-mobile-mood aria-label="Choose your magical mood" aria-controls="mood-options" aria-expanded="false">✧</button><button id="skip-intro" type="button">Skip intro</button><a class="launch-nav" href="#launch">Grand Reveal</a><a class="author-link" href="#about-author">About the Author</a></div></nav>
+  <button class="magic-discovery" id="magic-discovery" type="button" aria-label="Discover a hidden magical surprise"><span aria-hidden="true">✦</span></button>
   <div class="intro-inner"><p class="intro-kicker">An invitation to the impossible</p><h1>Keep your<br><em>imagination alive.</em></h1><p class="intro-copy">Before the world told us what was possible, we knew how to wonder. Three young explorers. One mysterious elevator. A lifetime of worlds waiting to be discovered.</p><div class="door-stage" id="intro-door" role="button" tabindex="0" aria-label="Open the magical elevator"><div class="door-aura"></div><div class="door-arch"></div><div class="door-panel left"></div><div class="door-panel right"></div></div><button class="cta" id="enter-intro" type="button">Step inside the elevator <span aria-hidden="true">↗</span></button></div>
   <div class="intro-bottom"><span>EYOSI ADVENTURE · A WORLD OF WONDER</span><span>✧ A STORY BY BETHELHEM L. KIBRET</span><span>THREE BOOK WORLDS AWAIT</span></div>
 </section>
@@ -439,8 +514,8 @@ body{background:var(--theme-overlay)}
 <div class="book" data-index="2" role="button" tabindex="0" aria-label="Select Book Three, a secret adventure"><div class="spine"></div><div class="pageblock"></div><div class="cover"><span class="book-series">EYOSI ADVENTURE</span><div><div class="secret-door-icon" aria-hidden="true"><span>✧</span></div><div class="book-title">A Secret<br><em>Adventure</em></div><div class="book-chapter">TITLE UNDER LOCK &amp; KEY</div></div><span class="book-number">BOOK III · REVEAL COMING SOON</span></div></div>
 <div class="stage-controls"><button class="arrow" id="prev-world" aria-label="Previous book" type="button">‹</button><div class="stage-count"><strong id="active-number">01</strong> <span>/ 03</span></div><div class="floor-panel" role="group" aria-label="Choose a floor"><div class="floor-display" aria-live="polite">FLOOR <b>1</b></div><div class="floor-buttons"><button type="button" class="floor-btn active" aria-label="Ride to floor 1">1</button><button type="button" class="floor-btn" aria-label="Ride to floor 2">2</button><button type="button" class="floor-btn" aria-label="Ride to floor 3">3</button></div></div><div class="index-list" id="world-dots"><button class="active" data-target="0" aria-label="Book one"></button><button data-target="1" aria-label="Book two"></button><button data-target="2" aria-label="Book three"></button></div><button class="arrow" id="next-world" aria-label="Next book" type="button">›</button></div><span class="mobile-swipe-hint">Swipe the books to explore</span>
 </div></div><div class="worlds-bottom"><span>MADE FOR LITTLE EXPLORERS & BIG DREAMERS</span><span>Not all magic disappears when we grow up.</span></div></section>
-<section class="detail is-hidden" id="detail" aria-label="Book world details"><div class="detail-scene" id="detail-scene"></div><div class="detail-art" id="detail-art"><i class="da"></i><i class="da"></i></div><nav class="topbar" aria-label="Book chapter navigation"><a class="brand" href="#intro" id="detail-brand"><span class="brand-symbol" aria-hidden="true"></span><span><strong>EYOSI ADVENTURE</strong><small>IMAGINATION IS THE KEY</small></span></a><div class="nav"><button type="button" class="mobile-mood-button" data-mobile-mood aria-label="Choose your magical mood" aria-controls="mood-options" aria-expanded="false">✧</button><button id="detail-worlds" type="button">All books</button><a class="launch-nav" href="#launch">Grand Reveal</a><a class="author-link" href="#about-author">About the Author</a></div></nav><div class="detail-wrap"><div class="detail-top"><button class="backlink" id="back-worlds" type="button">← Back to book worlds</button><span class="eyebrow" id="detail-counter">BOOK 01 · COMING SOON</span></div><div class="detail-grid"><div class="detail-copy"><span class="eyebrow" id="detail-eyebrow">ENTER THE WORLD</span><h2 id="detail-title">The Enchanted Elevator</h2><p id="detail-description">A mysterious elevator sends three friends into worlds they could never have imagined.</p><div class="quote" id="detail-quote">“The magic begins when they dare to wonder.”</div><div class="detail-cta"><span class="pill faint" id="detail-tag">BOOK ONE · COMING SOON</span><button class="outline-btn" id="back-nav-small" type="button">Explore other books →</button></div></div><div class="secret-reveal"><div class="secret-door-icon" aria-hidden="true"><span>✧</span></div><h3>The third floor is locked.</h3><p>Be among the first to hear the reveal.</p><a class="cta" href="#little-explorers">Join the Little Explorers Club</a></div><div class="chapters"><header><span>Discover the journey</span><span id="chapter-count">03 places</span></header><div id="chapter-list"></div><div class="chapter-detail" id="chapter-description" aria-live="polite">Select a chapter to explore its world.</div><div class="chapter-status">✦ Stories coming soon — first impressions only</div></div></div></div><section aria-labelledby="syros-memory-title" class="syros-memory" hidden="" id="syros-memory"><figure><img alt="Bethelhem L. Kibret and Eyosi sitting together in Syros, Greece" height="1500" loading="lazy" src="assets/author-syros.webp" width="1000"/><figcaption>Bethelhem and EYOSI in Syros, Greece.</figcaption></figure><div><div class="eyebrow">BOOK TWO · BEHIND THE STORY</div><h3 id="syros-memory-title">Real adventures.<br/>Extraordinary possibilities.</h3><p>Some of the most magical stories begin with real memories. Our time in Syros, exploring the island together, inspired a new adventure through the Cycladic Islands.</p><p>Through mythology, history, faith and the joy of discovery, this next story invites young readers to look at the world with curious eyes.</p></div></section><div class="story" id="story"></div><div class="floating-label">Wonder has no age.</div></section>
-<section aria-label="The Grand Reveal and shop" class="launch-hub" id="launch"><div class="launch-inner"><div class="launch-hero"><div class="launch-kicker">✦ The Grand Reveal ✦</div><h2>The Enchanted Elevator</h2><p>Three friends. One magical elevator. Endless possibilities.</p><p id="launch-date-label">The Grand Reveal · January 7, 2027</p><div aria-label="Time remaining until The Grand Reveal" class="launch-clock" id="launch-clock" role="timer"><div><strong id="launch-days">—</strong><small>Days</small></div><div><strong id="launch-hours">—</strong><small>Hours</small></div><div><strong id="launch-minutes">—</strong><small>Minutes</small></div><div><strong id="launch-seconds">—</strong><small>Seconds</small></div></div><p id="launch-status">A first glimpse into the magic of EYOSI Adventure. The book is still in the making; publication details will follow.</p><a class="launch-link" href="#little-explorers">Join the adventure waitlist ↗</a></div><div class="launch-grid"><article class="launch-card" id="little-explorers"><div class="launch-kicker">Little Explorers Club</div><h3>Become a Little Explorer.</h3><p>Every extraordinary adventure begins with a little curiosity. Join our community and be among the first to discover EYOSI’s magical worlds.</p><ul><li>Book release announcements</li><li>Exclusive activities and imagination challenges</li><li>Behind the magic and future adventures</li></ul><p class="launch-note">For parents and guardians. No children’s personal information is requested here.</p><a class="launch-link" hidden="" id="waitlist-signup">Join the Little Explorers Club ✦</a><p class="launch-note" id="waitlist-pending">Waitlist signup is coming soon. Registration is not open yet.</p></article><article class="launch-card" id="enchanted-shop"><div class="launch-kicker">The Enchanted Shop</div><h3>Take the magic home.</h3><p>Discover the first book and future adventures. Our shop is being prepared.</p><ul><li>The book collection</li><li>Little Explorers activity packs</li><li>Adventure passports and future gifts</li></ul><a class="launch-link" hidden="" id="book-purchase">Order the book ↗</a><p class="launch-note" id="shop-pending">Coming soon. Orders are not open yet.</p></article></div><div class="launch-footer"><a href="#about-author">Meet the author</a><a href="#little-explorers">Little Explorers Club</a><a href="#enchanted-shop">The Enchanted Shop</a><a id="brand-contact" href="mailto:hello@eyosiadventures.com">hello@eyosiadventures.com</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div></div></section><section class="mission" id="mission"><div class="mission-content"><div class="brandline">A note from the author</div><h2>The world doesn't run out of <em>wonder.</em><br/>Sometimes, we just forget to look.</h2><p>These stories are a celebration of what children already know: imagination opens doors, curiosity finds new paths, and adventures begin with a simple question — <em>what if?</em> Through Eyosi and his friends, I hope every young reader keeps the courage to dream, discover and see the extraordinary in the everyday.</p><div class="series-heart"><div class="brandline">The heart of our stories</div><h3>Keep Your Imagination Alive.</h3><p>Stay curious. Explore bravely. Never stop believing in the extraordinary.</p></div><div class="author-profile" id="about-author"><figure class="author-photo"><img alt="Bethelhem L. Kibret, author of EYOSI Adventure" decoding="async" height="1450" loading="lazy" src="assets/author-portrait.webp" width="1082"/></figure><div><div class="brandline">Meet the author</div><h3>Bethelhem L. Kibret</h3><div class="author-role">Author · Mother · Explorer</div><p>Born in Ethiopia, Bethelhem Kibret is a children's book author and the creator of EYOSI Adventure. Inspired by her own childhood imagination and the joy of discovering the world through her son's eyes, she writes stories that bring surreal worlds and extraordinary possibilities together.</p><p>As we grow older, we often lose the spark of imagination that once made everything feel possible. Through this series, Bethelhem hopes to encourage children to protect that spark, stay curious, explore bravely, and never stop believing in the extraordinary.</p><p>From an enchanted forest and a world beneath the sea to the Cycladic Islands of Greece and another world still hidden behind a magical door, each adventure is an invitation to see the world with fresh eyes.</p><div class="author-signature">With love and wonder,<br/><strong>Betty</strong></div></div></div><div class="mission-footer"><span>© 2026 EYOSI Adventure · A story universe in the making.</span><a href="#intro" id="back-to-start">Back to beginning ↑</a></div></div></section>
+<section class="detail is-hidden" id="detail" aria-label="Book world details"><div class="detail-scene" id="detail-scene"></div><div class="detail-art" id="detail-art"><i class="da"></i><i class="da"></i></div><nav class="topbar" aria-label="Book chapter navigation"><a class="brand" href="#intro" id="detail-brand"><span class="brand-symbol" aria-hidden="true"></span><span><strong>EYOSI ADVENTURE</strong><small>IMAGINATION IS THE KEY</small></span></a><div class="nav"><button type="button" class="mobile-mood-button" data-mobile-mood aria-label="Choose your magical mood" aria-controls="mood-options" aria-expanded="false">✧</button><button id="detail-worlds" type="button">All books</button><a class="launch-nav" href="#launch">Grand Reveal</a><a class="author-link" href="#about-author">About the Author</a></div></nav><div class="detail-wrap"><div class="detail-top"><button class="backlink" id="back-worlds" type="button">← Back to book worlds</button><span class="eyebrow" id="detail-counter">BOOK 01 · COMING SOON</span></div><div class="detail-grid"><div class="detail-copy"><span class="eyebrow" id="detail-eyebrow">ENTER THE WORLD</span><h2 id="detail-title">The Enchanted Elevator</h2><p id="detail-description">A mysterious elevator sends three friends into worlds they could never have imagined.</p><div class="quote" id="detail-quote">“The magic begins when they dare to wonder.”</div><div class="detail-cta"><span class="pill faint" id="detail-tag">BOOK ONE · COMING SOON</span><button class="outline-btn" id="back-nav-small" type="button">Explore other books →</button></div></div><div class="secret-reveal"><div class="secret-door-icon" aria-hidden="true"><span>✧</span></div><h3>The third floor is locked.</h3><p>Be among the first to hear the reveal.</p><a class="cta" href="#little-explorers">Join the Little Explorers Club</a></div><div class="chapters"><header><span>Discover the journey</span><span id="chapter-count">03 places</span></header><div id="chapter-list"></div><div class="chapter-detail" id="chapter-description" aria-live="polite">Select a chapter to explore its world.</div><div class="chapter-status">✦ Stories coming soon — first impressions only</div></div></div></div><section aria-labelledby="syros-memory-title" class="syros-memory" hidden="" id="syros-memory"><figure><div class="photo-load-frame"><img decoding="async" alt="Bethelhem L. Kibret and Eyosi sitting together in Syros, Greece" height="1500" loading="eager" fetchpriority="low" src="assets/author-syros.webp" width="1000"/><div class="photo-load-notice" hidden><span class="photo-load-message" role="status"></span><button class="photo-load-retry" type="button" hidden>Try again</button></div></div><figcaption>Bethelhem and EYOSI in Syros, Greece.</figcaption></figure><div><div class="eyebrow">BOOK TWO · BEHIND THE STORY</div><h3 id="syros-memory-title">Real adventures.<br/>Extraordinary possibilities.</h3><p>Some of the most magical stories begin with real memories. Our time in Syros, exploring the island together, inspired a new adventure through the Cycladic Islands.</p><p>Through mythology, history, faith and the joy of discovery, this next story invites young readers to look at the world with curious eyes.</p></div></section><div class="story" id="story"></div><div class="floating-label">Wonder has no age.</div></section>
+<section aria-label="The Grand Reveal and shop" class="launch-hub" id="launch"><div class="launch-inner"><div class="launch-hero"><div class="launch-kicker">✦ The Grand Reveal ✦</div><h2>The Enchanted Elevator</h2><p>Three friends. One magical elevator. Endless possibilities.</p><p id="launch-date-label">The Grand Reveal · January 7, 2027</p><div aria-label="Time remaining until The Grand Reveal" class="launch-clock" id="launch-clock" role="timer"><div><strong id="launch-days">—</strong><small>Days</small></div><div><strong id="launch-hours">—</strong><small>Hours</small></div><div><strong id="launch-minutes">—</strong><small>Minutes</small></div><div><strong id="launch-seconds">—</strong><small>Seconds</small></div></div><p id="launch-status">A first glimpse into the magic of EYOSI Adventure. The book is still in the making; publication details will follow.</p><a class="launch-link" href="#little-explorers">Join the adventure waitlist ↗</a></div><div class="launch-grid"><article class="launch-card" id="little-explorers"><div class="launch-kicker">Little Explorers Club</div><h3>Become a Little Explorer.</h3><p>Every extraordinary adventure begins with a little curiosity. Join our community and be among the first to discover EYOSI’s magical worlds.</p><ul><li>Book release announcements</li><li>Exclusive activities and imagination challenges</li><li>Behind the magic and future adventures</li></ul><p class="launch-note">For parents and guardians. No children’s personal information is requested here.</p><a class="launch-link" hidden="" id="waitlist-signup">Join the Little Explorers Club ✦</a><p class="launch-note" id="waitlist-pending">Waitlist signup is coming soon. Registration is not open yet.</p></article><article class="launch-card" id="enchanted-shop"><div class="launch-kicker">The Enchanted Shop</div><h3>Take the magic home.</h3><p>Discover the first book and future adventures. Our shop is being prepared.</p><ul><li>The book collection</li><li>Little Explorers activity packs</li><li>Adventure passports and future gifts</li></ul><a class="launch-link" hidden="" id="book-purchase">Order the book ↗</a><p class="launch-note" id="shop-pending">Coming soon. Orders are not open yet.</p></article></div><div class="launch-footer"><a href="#about-author">Meet the author</a><a href="#little-explorers">Little Explorers Club</a><a href="#enchanted-shop">The Enchanted Shop</a><a id="brand-contact" href="mailto:hello@eyosiadventures.com">hello@eyosiadventures.com</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div></div></section><section class="mission" id="mission"><div class="mission-content"><div class="brandline">A note from the author</div><h2>The world doesn't run out of <em>wonder.</em><br/>Sometimes, we just forget to look.</h2><p>These stories are a celebration of what children already know: imagination opens doors, curiosity finds new paths, and adventures begin with a simple question — <em>what if?</em> Through Eyosi and his friends, I hope every young reader keeps the courage to dream, discover and see the extraordinary in the everyday.</p><div class="series-heart"><div class="brandline">The heart of our stories</div><h3>Keep Your Imagination Alive.</h3><p>Stay curious. Explore bravely. Never stop believing in the extraordinary.</p></div><div class="author-profile" id="about-author"><figure class="author-photo"><div class="photo-load-frame"><img alt="Bethelhem L. Kibret, author of EYOSI Adventure" decoding="async" height="1450" loading="eager" fetchpriority="low" src="assets/author-portrait.webp" width="1082"/><div class="photo-load-notice" hidden><span class="photo-load-message" role="status"></span><button class="photo-load-retry" type="button" hidden>Try again</button></div></div></figure><div><div class="brandline">Meet the author</div><h3>Bethelhem L. Kibret</h3><div class="author-role">Author · Mother · Explorer</div><p>Born in Ethiopia, Bethelhem Kibret is a children's book author and the creator of EYOSI Adventure. Inspired by her own childhood imagination and the joy of discovering the world through her son's eyes, she writes stories that bring surreal worlds and extraordinary possibilities together.</p><p>As we grow older, we often lose the spark of imagination that once made everything feel possible. Through this series, Bethelhem hopes to encourage children to protect that spark, stay curious, explore bravely, and never stop believing in the extraordinary.</p><p>From an enchanted forest and a world beneath the sea to the Cycladic Islands of Greece and another world still hidden behind a magical door, each adventure is an invitation to see the world with fresh eyes.</p><div class="author-signature">With love and wonder,<br/><strong>Betty</strong></div></div></div><div class="mission-footer"><span>© 2026 EYOSI Adventure · A story universe in the making.</span><a href="#intro" id="back-to-start">Back to beginning ↑</a></div></div></section>
 <script>
 (() => {
 'use strict';
@@ -660,4 +735,75 @@ const EYOSI_LAUNCH = {
 };
 
 (()=>{const $=id=>document.getElementById(id);const c=EYOSI_LAUNCH;const safeUrl=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:''}catch{return ''}};const target=Date.parse(c.targetDate);$('launch-date-label').textContent='The Grand Reveal · '+c.dateLabel;const update=()=>{const ms=target-Date.now();if(!Number.isFinite(ms)||ms<=0){$('launch-clock').hidden=true;$('launch-status').textContent='The Grand Reveal date has arrived! Join the Little Explorers Club for reveal news and future book release updates.';return false}const seconds=Math.floor(ms/1000);const values=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];['days','hours','minutes','seconds'].forEach((key,i)=>$('launch-'+key).textContent=String(values[i]).padStart(2,'0'));return true};if(update()){const timer=setInterval(()=>{if(!update())clearInterval(timer)},1000)};for(const [key,id,pending] of [['waitlistUrl','waitlist-signup','waitlist-pending'],['purchaseUrl','book-purchase','shop-pending']]){const u=safeUrl(c[key]);if(u){$(id).href=u;$(id).hidden=false;$(id).target='_blank';$(id).rel='noopener noreferrer';$(pending).hidden=true}}if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.contactEmail)){$('brand-contact').href='mailto:'+c.contactEmail;$('brand-contact').hidden=false}document.querySelectorAll('a[href="#launch"],a[href="#little-explorers"],a[href="#enchanted-shop"]').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});history.replaceState(null,'',a.getAttribute('href'))}}));if(['#launch','#little-explorers','#enchanted-shop'].includes(location.hash)){requestAnimationFrame(()=>document.querySelector(location.hash)?.scrollIntoView())}})();
-</script></body></html>
+</script><dialog class="magic-key-dialog" id="magic-key-dialog" aria-labelledby="magic-key-title" aria-describedby="magic-key-message">
+  <div class="key-emblem" aria-hidden="true"><span class="key-bow">✧</span><span class="key-stem"></span></div>
+  <h2 id="magic-key-title">You found the magical key!</h2>
+  <p id="magic-key-message">The greatest adventures begin with a curious heart. Keep your imagination alive.</p>
+  <button type="button" class="key-close" id="magic-key-close">Continue exploring</button>
+</dialog>
+<script>
+(function(){
+  const star=document.getElementById('magic-discovery');
+  const dialog=document.getElementById('magic-key-dialog');
+  const close=document.getElementById('magic-key-close');
+  if(!star || !dialog || !close) return;
+  if(typeof dialog.showModal!=='function'){star.hidden=true;return}
+  star.addEventListener('click',()=>{if(!dialog.open)dialog.showModal()});
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog) return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+  });
+  dialog.addEventListener('close',()=>{if(star.getClientRects().length)star.focus({preventScroll:true})});
+  window.matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches&&dialog.open)dialog.close()});
+})();
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll('.photo-load-frame').forEach(function(frame){
+    const img=frame.querySelector('img');
+    const notice=frame.querySelector('.photo-load-notice');
+    const msg=frame.querySelector('.photo-load-message');
+    const button=frame.querySelector('.photo-load-retry');
+    const original=img.getAttribute('src');
+    let tried=false;
+    function loading(){
+      frame.dataset.photoState='loading';
+      msg.textContent='Loading photo…';
+      notice.hidden=false;
+      button.hidden=true;
+    }
+    function loaded(){
+      frame.dataset.photoState='loaded';
+      notice.hidden=true;
+    }
+    function retry(){
+      loading();
+      const url=new URL(original,document.baseURI);
+      url.searchParams.set('retry',Date.now().toString());
+      img.src=url.href;
+    }
+    function failed(){
+      if(!tried){
+        tried=true;
+        retry();
+        return;
+      }
+      frame.dataset.photoState='error';
+      msg.textContent='This photo could not load.';
+      notice.hidden=false;
+      button.hidden=false;
+    }
+    img.addEventListener('load',loaded);
+    img.addEventListener('error',failed);
+    button.addEventListener('click',retry);
+    if(img.complete){
+      if(img.naturalWidth>0)loaded();
+      else failed();
+    }else loading();
+  });
+})();
+</script>
+</body></html>
